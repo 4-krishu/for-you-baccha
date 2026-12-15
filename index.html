@@ -125,12 +125,15 @@
     vid.play().catch(() => {});
 
     // One line at a time, slow enough to read easily.
-    const startAt = 800, gap = 3600;
+    const startAt = 800, gap = 4100;
     lineEls.forEach((el, i) => {
       setTimeout(() => el.classList.add('show'), startAt + i * gap);
     });
 
+    let finished = false;
     const finish = () => {
+      if (finished) return;
+      finished = true;
       // Freeze on the last frame, keep the song replaying.
       vid.pause();
       try { vid.currentTime = Math.max(0, vid.duration - 0.05); } catch (e) {}
@@ -142,7 +145,7 @@
       song.play().catch(() => {});
     };
     vid.addEventListener('ended', finish, { once: true });
-    setTimeout(() => { if (vid.ended || vid.currentTime > 0) finish(); }, 26000);
+    setTimeout(() => { if (vid.ended) finish(); }, 40000);
   }
 
   document.getElementById('tapBtn').addEventListener('click', openGift);
