@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>For You, Baccha 💖</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  html,body { height:100%; }
+  body { background:#2a1230; color:#fff; overflow:hidden; }
+  .stage { position:fixed; inset:0; }
+  video.bg { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .veil { position:absolute; inset:0; background:linear-gradient(180deg,rgba(42,18,48,.45),rgba(42,18,48,.08) 40%,rgba(42,18,48,.72)); }
+  .heart { position:absolute; bottom:-40px; animation:floatUp linear infinite; opacity:.75; pointer-events:none; }
+  @keyframes floatUp { to { transform:translateY(-115vh) rotate(40deg); } }
+
+  .start { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; z-index:3; }
+  .date { letter-spacing:4px; font-size:13px; text-transform:uppercase; opacity:.9; }
+  .start h1 { font-size:32px; margin:12px 0 6px; text-shadow:0 2px 20px rgba(0,0,0,.6); }
+  .gift { font-size:130px; line-height:1.15; cursor:pointer; animation:giftDance 2.2s ease-in-out infinite; filter:drop-shadow(0 16px 30px rgba(0,0,0,.5)); }
+  @keyframes giftDance {
+    0%,100% { transform:translateY(0) rotate(0deg) scale(1); }
+    15% { transform:translateY(-16px) rotate(-7deg) scale(1.06); }
+    30% { transform:translateY(0) rotate(6deg) scale(1.02); }
+    45% { transform:translateY(-24px) rotate(0deg) scale(1.13); }
+    60% { transform:translateY(0) rotate(-6deg) scale(1.02); }
+    75% { transform:translateY(-12px) rotate(5deg) scale(1.06); }
+  }
+  .tapBtn { margin-top:20px; background:#fff; color:#d6337a; border:none; padding:15px 30px; border-radius:999px; font-size:18px; font-weight:800; cursor:pointer; box-shadow:0 12px 30px rgba(0,0,0,.4); animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.07)} }
+
+  .lines { position:absolute; left:0; right:0; bottom:15vh; z-index:3; text-align:center; padding:0 26px; pointer-events:none; }
+  .line { font-size:clamp(19px,5.4vw,27px); font-weight:700; line-height:1.45; text-shadow:0 2px 16px rgba(0,0,0,.85); opacity:0; transform:translateY(18px) scale(.96); transition:opacity .9s ease,transform .9s ease; margin-top:8px; }
+  .line.show { opacity:1; transform:translateY(0) scale(1); }
+  .line.pink { color:#ffd1e6; }
+
+  .end { position:absolute; inset:0; z-index:4; display:none; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; padding:24px 20px calc(26px + env(safe-area-inset-bottom)); overflow-y:auto; }
+  .end .gift { font-size:96px; }
+  .install { margin-top:14px; background:linear-gradient(90deg,#ff4d94,#ff7eb6); color:#fff; text-decoration:none; font-size:20px; font-weight:800; padding:17px 36px; border-radius:999px; box-shadow:0 14px 36px rgba(255,77,148,.6); animation:pulse 1.8s ease-in-out infinite; }
+  .steps { margin-top:18px; max-width:460px; text-align:left; background:rgba(20,8,28,.62); backdrop-filter:blur(6px); border-radius:18px; padding:16px 20px; line-height:1.75; font-size:14.5px; }
+  .burst { position:fixed; font-size:24px; pointer-events:none; z-index:6; animation:burst 1.5s ease-out forwards; }
+  @keyframes burst { to { transform:translate(var(--x),var(--y)) scale(1.7); opacity:0; } }
+</style>
+</head>
+<body>
+<div class="stage">
+  <video class="bg" id="vid" src="december.mp4" playsinline preload="auto"></video>
+  <div class="veil"></div>
+
+  <div class="start" id="start">
+    <div class="date">16 December</div>
+    <h1>Baccha, I have a surprise for you 💖</h1>
+    <div class="gift" id="giftIcon">🎁</div>
+    <button class="tapBtn" id="tapBtn">Tap to open, baccha</button>
+  </div>
+
+  <div class="lines" id="lines"></div>
+
+  <div class="end" id="end">
+    <div class="gift">🎁</div>
+    <a class="install" href="https://drive.google.com/file/d/1mAUS4FMuuRrlgT8Q-L-qnFQnXnDgPqbI/view?usp=drive_link" target="_blank" rel="noopener">Install it, baccha 💖</a>
+    <div class="steps">
+      <b>How to install:</b><br>
+      1. Tap the <b>Install it, baccha</b> button above. The app file will start downloading from Google Drive.<br>
+      2. If Drive asks, tap <b>Download</b> to confirm.<br>
+      3. When the download finishes, tap the downloaded file to open it.<br>
+      4. If your phone asks for permission, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.<br>
+      5. Tap <b>Install</b>. If a warning appears, tap <b>Install anyway</b>. The app is made by me, it is safe.<br>
+      6. Tap <b>Open</b> and your surprise is inside 💖
+    </div>
+  </div>
+</div>
+
+<script>
+  const stage = document.querySelector('.stage');
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = ['💖','💗','✨','🌸'][i % 4];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (14 + Math.random() * 20) + 'px';
+    h.style.animationDuration = (7 + Math.random() * 8) + 's';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    stage.appendChild(h);
+  }
+
+  const textLines = [
+    'Baccha, I wanted to give you this app on your birthday,',
+    'but it could not be ready by then because of time and money.',
+    'Today, finally, after 5 months of hard work, it is ready.',
+    'And today I am feeling relaxed and very happy.',
+    'I hope to God, please please please God, that you like it,',
+    'because my 5 months of hard work is in it.',
+    'I love you baccha 💖',
+    '- Your Krishu'
+  ];
+  const linesBox = document.getElementById('lines');
+  const lineEls = textLines.map((t, i) => {
+    const d = document.createElement('div');
+    d.className = 'line' + (i >= 6 ? ' pink' : '');
+    d.textContent = t;
+    linesBox.appendChild(d);
+    return d;
+  });
+
+  const vid = document.getElementById('vid');
+  let opened = false;
+
+  function openGift() {
+    if (opened) return;
+    opened = true;
+    for (let i = 0; i < 30; i++) {
+      const b = document.createElement('div');
+      b.className = 'burst';
+      b.textContent = ['💖','💗','✨'][i % 3];
+      b.style.left = '50vw'; b.style.top = '48vh';
+      b.style.setProperty('--x', (Math.random() * 460 - 230) + 'px');
+      b.style.setProperty('--y', (Math.random() * 460 - 300) + 'px');
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1600);
+    }
+    document.getElementById('start').style.display = 'none';
+    vid.currentTime = 0;
+    vid.play().catch(() => {});
+
+    // One line at a time, slow enough to read easily.
+    const startAt = 600, gap = 2100;
+    lineEls.forEach((el, i) => {
+      setTimeout(() => el.classList.add('show'), startAt + i * gap);
+    });
+
+    const finish = () => {
+      // Freeze on the last frame, keep the song replaying.
+      vid.pause();
+      try { vid.currentTime = Math.max(0, vid.duration - 0.05); } catch (e) {}
+      linesBox.style.display = 'none';
+      const end = document.getElementById('end');
+      end.style.display = 'flex';
+      const song = new Audio('december.mp4');
+      song.loop = true;
+      song.play().catch(() => {});
+    };
+    vid.addEventListener('ended', finish, { once: true });
+    setTimeout(() => { if (vid.ended || vid.currentTime > 0) finish(); }, 26000);
+  }
+
+  document.getElementById('tapBtn').addEventListener('click', openGift);
+  document.getElementById('giftIcon').addEventListener('click', openGift);
+</script>
+</body>
+</html>
