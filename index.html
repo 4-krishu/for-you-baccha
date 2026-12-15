@@ -45,7 +45,7 @@
 </head>
 <body>
 <div class="stage">
-  <video class="bg" id="vid" src="december.mp4" playsinline preload="auto"></video>
+  <video class="bg" id="vid" src="december-small.mp4" playsinline preload="auto"></video>
   <div class="veil"></div>
 
   <div class="start" id="start">
@@ -140,7 +140,7 @@
       linesBox.style.display = 'none';
       const end = document.getElementById('end');
       end.style.display = 'flex';
-      const song = new Audio('december.mp4');
+      const song = new Audio('song.mp3');
       song.loop = true;
       song.play().catch(() => {});
     };
